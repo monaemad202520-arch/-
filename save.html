@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iPhone PIN Lock</title>
+
+<style>
+
+body{
+  margin:0;
+  background:#000;
+  font-family:sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.phone{
+  width:340px;
+  height:680px;
+  border-radius:40px;
+  overflow:hidden;
+  position:relative;
+  background:#000;
+}
+
+/* LOCK */
+.lock{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200") center/cover;
+  color:white;
+  text-align:center;
+  padding-top:40px;
+  transition:.6s;
+}
+
+.status{
+  display:flex;
+  justify-content:space-between;
+  padding:10px 20px;
+  font-size:14px;
+}
+
+.time{
+  font-size:60px;
+  font-weight:bold;
+  margin-top:30px;
+}
+
+.date{
+  color:#ddd;
+}
+
+.face{
+  font-size:40px;
+  margin-top:15px;
+}
+
+.dots{
+  margin:15px 0;
+  font-size:22px;
+  letter-spacing:6px;
+}
+
+/* KEYPAD */
+.keypad{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  width:220px;
+  margin:20px auto;
+}
+
+.key{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.15);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
+  cursor:pointer;
+  user-select:none;
+  transition:.2s;
+}
+
+.key:active{
+  transform:scale(0.9);
+  background:rgba(255,255,255,0.3);
+}
+
+/* HOME */
+.home{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#f2f2f2;
+  transform:translateY(100%);
+  transition:.6s;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+  <!-- LOCK -->
+  <div class="lock" id="lock">
+
+    <div class="status">📶 🔋</div>
+
+    <div class="time">8:14</div>
+    <div class="date">الجمعة 15 مايو</div>
+
+    <div class="face">🔐</div>
+
+    <div class="dots" id="dots">____</div>
+
+    <!-- KEYPAD -->
+    <div class="keypad">
+
+      <div class="key" onclick="press(1)">1</div>
+      <div class="key" onclick="press(2)">2</div>
+      <div class="key" onclick="press(3)">3</div>
+
+      <div class="key" onclick="press(4)">4</div>
+      <div class="key" onclick="press(5)">5</div>
+      <div class="key" onclick="press(6)">6</div>
+
+      <div class="key" onclick="press(7)">7</div>
+      <div class="key" onclick="press(8)">8</div>
+      <div class="key" onclick="press(9)">9</div>
+
+      <div></div>
+      <div class="key" onclick="press(0)">0</div>
+      <div></div>
+
+    </div>
+
+  </div>
+
+  <!-- HOME -->
+  <div class="home" id="home">
+    <h2>تم الفتح 🎉</h2>
+  </div>
+
+</div>
+
+<script>
+
+let code = "";
+
+function press(num){
+
+  if(code.length < 4){
+    code += num;
+    document.getElementById("dots").innerText = "•".repeat(code.length) + "_".repeat(4-code.length);
+  }
+
+  if(code.length === 4){
+    unlock();
+  }
+
+}
+
+function unlock(){
+
+  // أي 4 أرقام = فتح
+  document.getElementById("lock").style.transform = "translateY(-100%)";
+  document.getElementById("home").style.transform = "translateY(0)";
+
+}
+
+</script>
+
+</body>
+</html>
